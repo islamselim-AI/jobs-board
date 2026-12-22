@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إسلام سليم — العمل الحر عن بعد</title>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../jobs.css">
+<style>
+  .lock-screen{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:linear-gradient(160deg,#0EA5E9 0%,#38BDF8 45%,#EC4899 100%)}
+  .lock-screen[hidden]{display:none}
+  .lock-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(12,38,74,.28)}
+  .lock-card h1{font-size:24px;margin:0 0 6px;color:#0F2540}
+  .lock-card p{margin:0 0 18px;color:#5A6B85;font-size:15px;line-height:1.7}
+  .lock-card label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px;color:#0F2540}
+  .lock-card input[type=password]{width:100%;padding:12px 14px;border:1.6px solid #DCE6F3;border-radius:12px;font-size:16px}
+  .lock-card .row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#5A6B85}
+  .lock-card button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;color:#fff;
+    background:linear-gradient(90deg,#0EA5E9,#EC4899);cursor:pointer}
+  .lock-status{margin-top:12px;font-size:14px;font-weight:700;color:#5A6B85;min-height:20px}
+  .lock-status.is-bad{color:#B00020}
+  .lock-status.is-good{color:#0E7A55}
+  .lock-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);border-top:1px solid #DCE6F3;backdrop-filter:blur(8px)}
+  .lock-bar-inner{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;color:#5A6B85}
+  .sync-dot{width:9px;height:9px;border-radius:50%;background:#9AA9BD}
+  .sync-dot.is-ok{background:#0E9F6E}
+  .sync-dot.is-off{background:#BE123C}
+  #lockDevice{margin-inline-start:auto;border:1.4px solid #DCE6F3;background:#fff;color:#33415A;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  body{padding-bottom:46px}
+  .lock-foot{margin-top:18px;font-size:12.5px;color:#8794A8;text-align:center}
+  .half-link{margin-inline-start:10px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    color:var(--navy);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+  .half-link:hover{background:#F5F9FF}
+</style>
+</head>
+<body>
+<div class="lock-screen" id="lock">
+  <div class="lock-card">
+    <h1>العمل الحر عن بعد</h1>
+    <p>الصفحة دي خاصة. اكتب نفس كلمة سر موقع الوظائف، والعلامات والترتيب بيتزامنوا بين الموبايل واللابتوب.</p>
+    <form id="lockForm">
+      <label for="lockPass">كلمة السر</label>
+      <input id="lockPass" type="password" autocomplete="current-password" required>
+      <div class="row"><input id="lockRemember" type="checkbox" checked><label for="lockRemember" style="margin:0;font-weight:600">افتح من غير كلمة سر على الجهاز ده</label></div>
+      <button type="submit">افتح</button>
+    </form>
+    <div class="lock-status" id="lockStatus"></div>
+    <div class="lock-foot">المنصات ظاهرة للكل، والعلامات اللي انت بتحطها مشفّرة.</div>
+  </div>
+</div>
+
+<div id="app" hidden>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#/ar" aria-label="Islam Selim">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#bm)"/><path d="M18 44V20h13a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 44c4-9 8-13 12-13" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong data-i18n="brand.name">Islam Selim</strong>
+        <small data-i18n="brand.tag">Remote freelance work</small>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <a href="#/ar" data-route="ar" class="tab" data-i18n="nav.ar">بالعربي</a>
+      <a href="#/gl" data-route="gl" class="tab" data-i18n="nav.gl">عالمي</a>
+    </nav>
+
+    <a class="half-link" href="../lecturer/" data-i18n="nav.other">الوظائف</a>
+
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span id="langLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="page" data-page="ar">
+  <div class="wrap">
+    <div class="jobs-hero">
+      <div class="jobs-hero-copy">
+        <p class="eyebrow" data-i18n="ar.eyebrow">اتفحصت 23 ديسمبر 2026</p>
+        <h1 data-i18n="ar.h1">العمل الحر بالعربي</h1>
+        <p class="lead" data-i18n="ar.lead">المنصات العربية اللي بيجيلها شغل عن بعد، مقسومة بطريقتين: منصة تبيع عليها خدمة جاهزة، ومنصة بتزايد فيها على طلب حد نشر مشروعه. كل كارت فيه: بتاخد كام، وبتقبض إزاي من مصر، وبتعمل إيه أول ما تفتح حساب.</p>
+      </div>
+      <aside class="jobs-hero-card">
+        <p class="hero-card-title" data-i18n="ar.card.title">اللي هتبيعه هنا</p>
+        <ul class="chips">
+          <li data-i18n="ar.chip1">إكسل تحليلي وتقارير</li>
+          <li data-i18n="ar.chip2">Power BI · SQL · Python</li>
+          <li data-i18n="ar.chip3">شرح وتدريب بالعربي</li>
+          <li data-i18n="ar.chip4">تنفيذ عن بعد من مصر</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="stat-row" id="arStats"></div>
+    <p class="note-line" data-i18n="ar.note">السوق العربي في العمل الحر أغلبه منصتين لشركة حسوب: خمسات لبيع خدمة جاهزة، ومستقل للمزايدة على مشروع. الباقي شغل مباشر مع عملاء خليجيين، ووظايف شركات مش فريلانس.</p>
+    <div class="list-head">
+      <h2 class="section-title" data-i18n="ar.list">المنصات بالعربي</h2>
+      <p class="list-sub" data-i18n="ar.listSub">مرتبة من الأعلى قيمة ليك. الكارت مقفول وبين اسم المنصة وطريقتها؛ دوس «التفاصيل» تفتح العمولة والقبض والتقديم. علّم «قدمت بالفعل» لما تفتح حساب، و«مهم» لللي هتعمله الأول.</p>
+    </div>
+    <p class="save-note" id="arSaveNote"></p>
+    <div class="job-list" id="arList"></div>
+  </div>
+</section>
+
+<section class="page" data-page="gl">
+  <div class="wrap">
+    <div class="jobs-hero">
+      <div class="jobs-hero-copy">
+        <p class="eyebrow" data-i18n="gl.eyebrow">اتفحصت 23 ديسمبر 2026</p>
+        <h1 data-i18n="gl.h1">العمل الحر عالميًا</h1>
+        <p class="lead" data-i18n="gl.lead">المنصات العالمية اللي بتدفع بالدولار، وبرضه مقسومة بطريقتين: تبيع خدمة، أو تزايد على طلب. الفلوس هنا أعلى بكتير من العربي، والمنافسة أشد — وكل كارت بيقولك بتفتح حساب إزاي وبتقبض إزاي من مصر.</p>
+      </div>
+      <aside class="jobs-hero-card">
+        <p class="hero-card-title" data-i18n="gl.card.title">اللي بيتدفع فيه هناك</p>
+        <ul class="chips">
+          <li data-i18n="gl.chip1">داشبوردات Power BI</li>
+          <li data-i18n="gl.chip2">إكسل وسكريبتات بايثون</li>
+          <li data-i18n="gl.chip3">جلسات شرح برمجة وقواعد بيانات</li>
+          <li data-i18n="gl.chip4">25–75 دولار للساعة في البيانات</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="stat-row" id="glStats"></div>
+    <p class="note-line" data-i18n="gl.note">أهم حاجة تعرفها: أب ورك فيه أعلى أسعار، بس كتير من إعلانات البيانات والـBI مكتوب عليها «للمقيمين في أمريكا فقط» — السطر ده تحت عنوان الإعلان، ولو موجود مش هتقدر تبعت عرض. اتفحصت النهارده وشوفتها بعيني.</p>
+    <div class="list-head">
+      <h2 class="section-title" data-i18n="gl.list">المنصات العالمية</h2>
+      <p class="list-sub" data-i18n="gl.listSub">مرتبة من الأعلى قيمة ليك. كل كارت بيقولك العمولة والقبض وطريقة الاشتراك، وكمان اللي بيتطلب فيها من مجالك.</p>
+    </div>
+    <p class="save-note" id="glSaveNote"></p>
+    <div class="job-list" id="glList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span data-i18n="foot.left">كل عمولة وطريقة قبض اتفحصت من صفحة المنصة نفسها في 23 ديسمبر 2026.</span>
+    <span data-i18n="foot.right">الأرقام بتتغير: لو لقيت رقم مختلف على المنصة، هو الصح.</span>
+  </div>
+</footer>
+</div>
+
+<div class="lock-bar">
+  <div class="wrap lock-bar-inner">
+    <span class="sync-dot" id="syncDot" title="حالة المزامنة"></span>
+    <span id="syncText">مزامنة…</span>
+    <button type="button" id="lockDevice">اقفل الجهاز</button>
+  </div>
+</div>
+<script src="./site-config.js"></script>
+<script src="./content.js"></script>
+<script type="module">
+import { deriveKey, encryptJson, decryptJson } from '../crypto.js';
+const CACHE = 'fr-board.v1', KEYC = 'fr-key.v1';
+const cfg = () => window.__SITE_CONFIG || {};
+const EMPTY = { marks: {}, order: {}, hidden: {}, ts: {} };
+let keyRef = null, timer = null;
+const clone = (o) => JSON.parse(JSON.stringify(o));
+function docUrl(id) {
+  const c = cfg();
+  return 'https://firestore.googleapis.com/v1/projects/' + c.projectId + '/databases/(default)/documents/boards/' + id + '?key=' + c.apiKey;
+}
+async function readDoc(id) {
+  const res = await fetch(docUrl(id), { cache: 'no-store' });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error('read ' + res.status);
+  const j = await res.json(); const f = j.fields || {};
+  if (!f.iv || !f.ct) return null;
+  return { iv: f.iv.stringValue, ct: f.ct.stringValue };
+}
+async function writeDoc(id, box) {
+  const res = await fetch(docUrl(id), { method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { iv: { stringValue: box.iv }, ct: { stringValue: box.ct }, ts: { integerValue: String(Date.now()) } } }) });
+  if (!res.ok) throw new Error('write ' + res.status);
+}
+function merge(a, b) {
+  const out = clone(EMPTY), A = a || EMPTY, B = b || EMPTY;
+  const tsA = A.ts || {}, tsB = B.ts || {}, ts = Object.assign({}, tsA);
+  Object.keys(tsB).forEach((k) => { ts[k] = Math.max(ts[k] || 0, tsB[k] || 0); });
+  ['marks', 'hidden'].forEach((group) => {
+    const kind = group === 'marks' ? 'm' : 'h';
+    const ids = new Set([...Object.keys(A[group] || {}), ...Object.keys(B[group] || {})]);
+    ids.forEach((id) => {
+      const ta = tsA[kind + ':' + id] || 0, tb = tsB[kind + ':' + id] || 0;
+      const src = tb > ta ? B[group] || {} : A[group] || {};
+      if (src[id]) out[group][id] = clone(src[id]); else delete out[group][id];
+    });
+  });
+  const tabs = new Set([...Object.keys(A.order || {}), ...Object.keys(B.order || {})]);
+  tabs.forEach((tab) => {
+    const ta = tsA['o:' + tab] || 0, tb = tsB['o:' + tab] || 0;
+    const src = tb > ta ? (B.order || {}) : (A.order || {});
+    if (src[tab]) out.order[tab] = src[tab].slice();
+  });
+  out.ts = ts;
+  return out;
+}
+function local() { try { const r = localStorage.getItem(CACHE); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+async function get() {
+  const c = cfg(); if (!c.projectId || !keyRef) return null;
+  const box = await readDoc(c.docId); if (!box) return null;
+  return decryptJson(keyRef, box);
+}
+function save(state) {
+  try { localStorage.setItem(CACHE, JSON.stringify(state)); } catch (e) {}
+  const c = cfg(); if (!c.projectId || !keyRef) return;
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      const box = await encryptJson(keyRef, state);
+      await writeDoc(c.docId, box);
+      window.__STORE_STATE = 'synced';
+    } catch (e) { window.__STORE_STATE = 'offline'; }
+  }, 400);
+}
+window.__STORE = { local, get, save, merge };
+
+const $ = (id) => document.getElementById(id);
+function setStatus(t, tone) { const el = $('lockStatus'); el.textContent = t || ''; el.className = 'lock-status' + (tone ? ' is-' + tone : ''); }
+function showApp() {
+  $('lock').hidden = true; $('app').hidden = false;
+  if (!window.__APP_LOADED) {
+    window.__APP_LOADED = true;
+    import('./app.js').catch((err) => { $('app').innerHTML = '<pre style="padding:24px;color:#b00020;white-space:pre-wrap">' + String(err) + '</pre>'; });
+  }
+}
+async function importKey(rawB64) { return crypto.subtle.importKey('raw', Uint8Array.from(atob(rawB64), (c) => c.charCodeAt(0)), { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']); }
+async function startWithKey(key, remember) {
+  keyRef = key;
+  if (remember) { try { const raw = await crypto.subtle.exportKey('raw', key); localStorage.setItem(KEYC, btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch (e) {} }
+  showApp(); wireBar();
+  return true;
+}
+$('lockForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = $('lockPass').value;
+  if (!pw) { setStatus('اكتب كلمة السر.', 'bad'); return; }
+  setStatus('بفتح…');
+  try {
+    const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
+    await startWithKey(key, $('lockRemember').checked);
+    setStatus('');
+  } catch (e) { setStatus('حصل خطأ في الفتح.', 'bad'); }
+});
+function wireBar() {
+  const btn = $('lockDevice');
+  if (btn) btn.addEventListener('click', () => { try { localStorage.removeItem(KEYC); } catch (e) {} location.reload(); });
+  const dot = $('syncDot'), text = $('syncText');
+  if (!dot) return;
+  const paint = () => {
+    const state = window.__STORE_STATE || 'synced';
+    dot.className = 'sync-dot' + (state === 'synced' ? ' is-ok' : state === 'offline' ? ' is-off' : '');
+    text.textContent = state === 'synced' ? 'العلامات متزامنة' : state === 'offline' ? 'العلامات على الجهاز — المزامنة واقفة' : 'العلامات على الجهاز';
+  };
+  paint(); setInterval(paint, 2000);
+}
+(async () => {
+  const raw = localStorage.getItem(KEYC);
+  if (raw) { try { await startWithKey(await importKey(raw), false); return; } catch (e) {} }
+  $('lockPass').focus();
+})();
+</script>
+</body>
+</html>
