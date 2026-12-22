@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رفع محتوى الموقع</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f6f9fe;color:#0f2540;margin:0;padding:24px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;background:#fff;border:1px solid #dce6f3;border-radius:16px;padding:24px}
+h1{font-size:22px;margin:0 0 12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=password],input[type=file]{width:100%;padding:10px 12px;border:1.5px solid #dce6f3;border-radius:10px;font-size:15px}
+button{margin-top:16px;padding:12px 18px;border:0;border-radius:10px;background:#0b6bcb;color:#fff;font-weight:800;font-size:15px}
+.status{margin-top:14px;font-weight:700}
+.status.is-bad{color:#b00020}
+.status.is-good{color:#0e7a55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رفع محتوى موقع الوظائف</h1>
+  <p>الصفحة دي بتشفّر ملف المحتوى بكلمة السر وبترفعه على المخزن. مفيش حاجة بتتخزن هنا، والمحتوى مش بيتحفظ غير مشفّر.</p>
+  <form id="uploadForm">
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label for="file">ملف المحتوى (JSON)</label>
+    <input id="file" type="file" accept="application/json,.json" required>
+    <button type="submit">شفّر وارفع</button>
+  </form>
+  <div class="status" id="status"></div>
+</div>
+<script>window.__SITE_CONFIG = {salt: 'bdD5LpaIjThT59LV8kPwig==', iterations: 250000, projectId: 'islam-jobs-board', apiKey: 'AIzaSyBV5fYEeZYX6wC1xHw7M3Hltzk5jkU2Y7w', docId: 'cae6b0c6af164dc6f0b33a663005007491ec', contentDoc: 'cae6b0c6af164dc6f0b33a663005007491ec-content'};</script>
+<script type="module">
+import { deriveKey } from './crypto.js';
+import * as store from './store.js';
+const cfg = () => window.__SITE_CONFIG || {};
+const statusEl = document.getElementById('status');
+const setStatus = (t, tone) => { statusEl.textContent = t; statusEl.className = 'status' + (tone ? ' is-' + tone : ''); };
+document.getElementById('uploadForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw').value;
+  const file = document.getElementById('file').files[0];
+  if (!pw || !file) { setStatus('اكتب كلمة السر واختار الملف.', 'bad'); return; }
+  setStatus('بشفّر…');
+  try {
+    const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
+    store.initStore(key);
+    const text = await file.text();
+    const value = JSON.parse(text);
+    await store.putContent(value);
+    setStatus('اترفع. افتح الصفحة الرئيسية وادخل بنفس كلمة السر.', 'good');
+  } catch (e) {
+    setStatus('فشل: ' + (e && e.message ? e.message : e), 'bad');
+  }
+});
+</script>
+</body>
+</html>
