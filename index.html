@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إسلام سليم — الوظائف والمنصات</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="jobs.css">
+<style>
+  .lock-screen{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;
+    background:linear-gradient(160deg,#0EA5E9 0%,#38BDF8 45%,#EC4899 100%)}
+  .lock-screen[hidden]{display:none}
+  .lock-card{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 24px 60px rgba(12,38,74,.28)}
+  .lock-card h1{font-size:24px;margin:0 0 6px;color:#0F2540}
+  .lock-card p{margin:0 0 18px;color:#5A6B85;font-size:15px;line-height:1.7}
+  .lock-card label{display:block;font-weight:800;font-size:14px;margin:12px 0 6px;color:#0F2540}
+  .lock-card input[type=password]{width:100%;padding:12px 14px;border:1.6px solid #DCE6F3;border-radius:12px;font-size:16px}
+  .lock-card .row{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:#5A6B85}
+  .lock-card button{width:100%;margin-top:16px;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:16px;color:#fff;
+    background:linear-gradient(90deg,#0EA5E9,#EC4899);cursor:pointer}
+  .lock-status{margin-top:12px;font-size:14px;font-weight:700;color:#5A6B85;min-height:20px}
+  .lock-status.is-bad{color:#B00020}
+  .lock-status.is-good{color:#0E7A55}
+  .lock-bar{position:fixed;inset-inline:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);border-top:1px solid #DCE6F3;backdrop-filter:blur(8px)}
+  .lock-bar-inner{display:flex;align-items:center;gap:10px;padding:8px 16px;font-size:13px;color:#5A6B85}
+  .sync-dot{width:9px;height:9px;border-radius:50%;background:#9AA9BD}
+  .sync-dot.is-ok{background:#0E9F6E}
+  .sync-dot.is-off{background:#BE123C}
+  #lockDevice{margin-inline-start:auto;border:1.4px solid #DCE6F3;background:#fff;color:#33415A;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+  body{padding-bottom:46px}
+  .lock-foot{margin-top:18px;font-size:12.5px;color:#8794A8;text-align:center}
+</style>
+</head>
+<body>
+<div class="lock-screen" id="lock">
+  <div class="lock-card">
+    <h1>موقع إسلام سليم</h1>
+    <p>الصفحة دي خاصة. اكتب كلمة السر تفتح الوظائف والمنصات والملاحظات.</p>
+    <form id="lockForm">
+      <label for="lockPass">كلمة السر</label>
+      <input id="lockPass" type="password" autocomplete="current-password" required>
+      <div class="row"><input id="lockRemember" type="checkbox" checked><label for="lockRemember" style="margin:0;font-weight:600">افتح من غير كلمة سر على الجهاز ده</label></div>
+      <button type="submit">افتح</button>
+    </form>
+    <div class="lock-status" id="lockStatus"></div>
+    <div class="lock-foot">المحتوى مشفّر — من غير كلمة السر مفيش حاجة بتظهر.</div>
+  </div>
+</div>
+
+<div id="app" hidden>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#/jobs" aria-label="Islam Selim">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" role="img"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0EA5E9"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#bm)"/><path d="M18 44V20h13a7 7 0 0 1 0 14h-5" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 44c4-9 8-13 12-13" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong data-i18n="brand.name">Islam Selim</strong>
+        <small data-i18n="brand.tag">Programming, databases &amp; data analysis</small>
+      </span>
+    </a>
+
+    <nav class="tabs" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <a href="#/jobs" data-route="jobs" class="tab" data-i18n="nav.jobs">Jobs open now</a>
+      <a href="#/gulf" data-route="gulf" class="tab" data-i18n="nav.gulf">Gulf universities</a>
+      <a href="#/training" data-route="training" class="tab" data-i18n="nav.training">Training &amp; companies</a>
+      <a href="#/global" data-route="global" class="tab" data-i18n="nav.global">Worldwide</a>
+    </nav>
+
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      <span id="langLabel">العربية</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= JOBS ================= -->
+<section class="page" data-page="jobs">
+  <div class="wrap">
+    <div class="jobs-hero">
+      <div class="jobs-hero-copy">
+        <p class="eyebrow" data-i18n="jobs.eyebrow">Checked 22 December 2026</p>
+        <h1 data-i18n="jobs.h1">Jobs open now</h1>
+        <p class="lead" data-i18n="jobs.lead">Lecturing and training roles in programming, databases, data analysis and AI that are open today, in Egypt, the Gulf and online. Every one has a link that opens, and the closing date where the source gives one.</p>
+      </div>
+      <aside class="jobs-hero-card">
+        <p class="hero-card-title" data-i18n="jobs.card.title">What they are looking at</p>
+        <ul class="chips">
+          <li data-i18n="jobs.chip1">20+ years teaching</li>
+          <li data-i18n="jobs.chip2">Excel · Python · SQL · Power BI</li>
+          <li data-i18n="jobs.chip3">Arabic &amp; English</li>
+          <li data-i18n="jobs.chip4">Works online from Egypt</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="stat-row" id="jobsStats"></div>
+
+    <div class="list-head">
+      <h2 class="section-title" data-i18n="jobs.list">Open roles</h2>
+      <p class="list-sub" data-i18n="jobs.listSub">Sorted with the closest fit first. Each card has the source link and how to apply.</p>
+    </div>
+    <p class="save-note" id="saveNote"></p>
+    <div class="job-list" id="jobsList"></div>
+
+  </div>
+</section>
+
+<!-- ================= GULF UNIVERSITIES ================= -->
+<section class="page" data-page="gulf">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow" data-i18n="gulf.eyebrow">Gulf · online teaching</p>
+      <h1 data-i18n="gulf.h1">Gulf university teaching platforms</h1>
+      <p class="lead" data-i18n="gulf.lead">Platforms that teach university subjects and take instructors who live in Egypt. Each one had to pass three tests: the classes are online, the subjects are university level, and computer science is a real category there.</p>
+      <p class="note-line" data-i18n="gulf.note">اللي مكتوب عليه «منشور» ده رقم المنصة نفسها، واللي مكتوب «مش منشور» يعني مش بتنشر أجرها. تقديري للساعة الجامعية بالعربي من 100 لـ400 جنيه، وبالإنجليزي للطلاب الخليجيين أعلى — والمرجع المنشور الوحيد في القايمة Educrest (50–275 درهم للساعة).</p>
+    </header>
+    <div class="stat-row" id="gulfStats"></div>
+    <div class="org-list" id="gulfList"></div>
+  </div>
+</section>
+
+<!-- ================= TRAINING & COMPANIES ================= -->
+<section class="page" data-page="training">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow" data-i18n="training.eyebrow">Egypt &amp; the Gulf · online</p>
+      <h1 data-i18n="training.h1">Training companies and centres</h1>
+      <p class="lead" data-i18n="training.lead">Companies and training centres that hire trainers for programming, databases, data and AI, and that work online, in Egypt and the Gulf. The ones that take freelance trainers today come first.</p>
+      <p class="note-line" data-i18n="training.note">مفيش جهة في القايمة دي بتنشر أجر المدرب. التقدير المتعارف عليه لليوم التدريبي التقني المستقل في الخليج بين 400 و1200 دولار، وده تقدير مش رقم منشور — الأرقام الحقيقية بتتحدد بالدورة والاعتماد واللغة. اسأل عن السعر في أول مكالمة.</p>
+    </header>
+    <div class="stat-row" id="trainingStats"></div>
+    <div class="org-list" id="trainingList"></div>
+  </div>
+</section>
+
+<!-- ================= WORLDWIDE ================= -->
+<section class="page" data-page="global">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow" data-i18n="global.eyebrow">Worldwide · English</p>
+      <h1 data-i18n="global.h1">Worldwide platforms</h1>
+      <p class="lead" data-i18n="global.lead">International platforms and organisations that publish courses or hire instructors. The ones that take an individual author are marked; the ones that only work through a university are marked too, so you do not lose time on them.</p>
+      <p class="note-line" data-i18n="global.note">مفيش جهة من دول بتنشر رقم أجر المدرّس — اللي مكتوب عليه «مش منشور» معناه كده بالحرف. والمنصات اللي بتشتغل بالنسبة (Udemy وalmentor وأمثالهم) الرقم بيتحدد بعد أول كورس، مش قبله.</p>
+    </header>
+    <div class="stat-row" id="globalStats"></div>
+    <div class="org-list" id="globalList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span data-i18n="foot.left">Every link and condition was checked on 22 December 2026.</span>
+    <span data-i18n="foot.right">Jobs close without notice: tell me when a link stops working and I will find a replacement.</span>
+  </div>
+</footer>
+
+</div>
+
+<div class="lock-bar">
+  <div class="wrap lock-bar-inner">
+    <span class="sync-dot" id="syncDot" title="حالة المزامنة"></span>
+    <span id="syncText">مزامنة…</span>
+    <button type="button" id="lockDevice">اقفل الجهاز</button>
+  </div>
+</div>
+<script src="site-config.js"></script>
+<script type="module" src="lock.js"></script>
+</body>
+</html>
