@@ -34,6 +34,11 @@
   .half-link{margin-inline-start:10px;padding:9px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
     color:var(--navy);font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
   .half-link:hover{background:#F5F9FF}
+  .proposal{margin:14px 0 4px;border:1px solid #DCE6F3;border-radius:14px;background:#F8FBFF;padding:14px 16px}
+  .prop-head{font-size:13px;font-weight:800;color:#0B6BCB;margin-bottom:8px}
+  .prop-body{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.75;color:#0F2540;margin:0;direction:ltr;text-align:left}
+  .copy-btn{margin-top:10px;border:1.5px solid #DCE6F3;background:#fff;color:#0F2540;border-radius:10px;padding:8px 14px;font-weight:800;font-size:13.5px;cursor:pointer}
+  .copy-btn:hover{background:#EFF6FF}
 </style>
 </head>
 <body>
@@ -68,6 +73,7 @@
     </a>
 
     <nav class="tabs" aria-label="Main" data-i18n-attr="aria-label:nav.label">
+      <a href="#/uw" data-route="uw" class="tab" data-i18n="nav.uw">Upwork</a>
       <a href="#/ar" data-route="ar" class="tab" data-i18n="nav.ar">بالعربي</a>
       <a href="#/gl" data-route="gl" class="tab" data-i18n="nav.gl">عالمي</a>
     </nav>
@@ -82,6 +88,33 @@
 </header>
 
 <main id="main">
+<section class="page" data-page="uw">
+  <div class="wrap">
+    <div class="jobs-hero">
+      <div class="jobs-hero-copy">
+        <p class="eyebrow" data-i18n="uw.eyebrow">من حسابك على Upwork — اتفحص 23 ديسمبر 2026</p>
+        <h1 data-i18n="uw.h1">Upwork</h1>
+        <p class="lead" data-i18n="uw.lead">المنصة الأولى في الفلوس، ومكانها لوحدها. تحت فيها الإعلانات الحقيقية اللي شوفتها من حسابك، مرتبة بالأهم والأحدث، وكل إعلان معاه مسودة عرض إنجليزي مكتوبة على مقاسه — انت بتقراها وتعدّلها وتبعتها بنفسك.</p>
+      </div>
+      <aside class="jobs-hero-card">
+        <p class="hero-card-title" data-i18n="uw.card.title">قبل ما تصرف Connects</p>
+        <ul class="chips">
+          <li data-i18n="uw.chip1">اقرا سطر الدولة تحت العنوان</li>
+          <li data-i18n="uw.chip2">عرض قصير مكتوب على الإعلان</li>
+          <li data-i18n="uw.chip3">ابعت على اللي انت شايف إنك تكسبه</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="stat-row" id="uwStats"></div>
+    <div class="list-head">
+      <h2 class="section-title" data-i18n="uw.list">Upwork — الفرص والمسودات</h2>
+      <p class="list-sub" data-i18n="uw.listSub">كل كارت مقفول؛ دوس «التفاصيل» تفتح المطلوب والسبب ومسودة العرض. علّم «مهم» للأولوية، و«قدمت بالفعل» بعد ما تبعت.</p>
+    </div>
+    <p class="save-note" id="uwSaveNote"></p>
+    <div class="job-list" id="uwList"></div>
+  </div>
+</section>
+
 
 <section class="page" data-page="ar">
   <div class="wrap">
