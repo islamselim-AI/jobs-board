@@ -82,7 +82,8 @@ const SECTIONS = {
     { key: 'sql', title: { ar: 'SQL وقواعد البيانات', en: 'SQL & databases' }, sub: { ar: 'استعلامات وتنضيف بيانات وقواعد.', en: 'Queries and databases.' } },
     { key: 'python', title: { ar: 'Python', en: 'Python' }, sub: { ar: 'سكريبتات وأتمتة وواجهات API.', en: 'Scripts and automation.' } },
     { key: 'entry', title: { ar: 'إدخال البيانات', en: 'Data entry' }, sub: { ar: 'شغل إدخال وتنظيم بيانات — أقل سعر بس أسرع أول تقييم.', en: 'Data entry work.' } },
-    { key: 'aivideo', title: { ar: 'فيديو AI', en: 'AI video' }, sub: { ar: 'توليد فيديو بالذكاء الاصطناعي — خط السوق اللي بيكبر.', en: 'AI generated video.' } }
+    { key: 'aivideo', title: { ar: 'فيديو AI', en: 'AI video' }, sub: { ar: 'توليد فيديو بالذكاء الاصطناعي — خط السوق اللي بيكبر.', en: 'AI generated video.' } },
+    { key: 'aside', title: { ar: 'اتفحصت واترفضت', en: 'Checked and set aside' }, sub: { ar: 'إعلانات حقيقية اتفحصت واترفضت، والسبب مكتوب على كل واحد.', en: 'Real posts checked and set aside, each with its reason.' } }
   ],
   ar: [
     { key: 'sell', title: { ar: 'بيع خدمة جاهزة', en: 'Selling a service' }, sub: { ar: 'بتنشر خدمة بسعر، والمشتري بيشتريها من غير مفاوضات. أسرع طريق لأول دخل، وسقف السعر محدود.', en: 'You publish a service at a price and the buyer takes it.' } },
