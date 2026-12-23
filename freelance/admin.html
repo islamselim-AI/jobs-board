@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>رفع محتوى العمل الحر</title>
+<style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f6f9fe;color:#0f2540;margin:0;padding:24px;line-height:1.7}
+.wrap{max-width:640px;margin:0 auto;background:#fff;border:1px solid #dce6f3;border-radius:16px;padding:24px}
+h1{font-size:22px;margin:0 0 12px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=password],input[type=file],select{width:100%;padding:10px 12px;border:1.5px solid #dce6f3;border-radius:10px;font-size:15px;background:#fff}
+button{margin-top:16px;padding:12px 18px;border:0;border-radius:10px;background:#0b6bcb;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.status{margin-top:14px;font-weight:700}
+.status.is-bad{color:#b00020}
+.status.is-good{color:#0e7a55}
+small{color:#5A6B85}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>رفع محتوى نص العمل الحر</h1>
+  <p>الصفحة دي بتشفّر ملف المحتوى بكلمة السر وبترفعه على المخزن. المحتوى مش بيتحفظ غير مشفّر، ومفيش حاجة بتتخزن على السيرفر.</p>
+  <form id="uploadForm">
+    <label for="target">أنهي نص؟</label>
+    <select id="target">
+      <option value="fr">العمل الحر (freelance-content.json)</option>
+      <option value="lec">المحاضرة (نفس ملف الوظايف القديم)</option>
+    </select>
+    <label for="pw">كلمة السر</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label for="file">ملف المحتوى (JSON)</label>
+    <input id="file" type="file" accept="application/json,.json" required>
+    <button type="submit">شفّر وارفع</button>
+  </form>
+  <div class="status" id="status"></div>
+  <p><small>لو نسي كلمة السر: ارفع الملف تاني بكلمة سر جديدة. مش هتخسر حاجة.</small></p>
+</div>
+<script src="./site-config.js"></script>
+<script type="module">
+import { deriveKey, encryptJson } from '../crypto.js';
+const cfg = () => window.__SITE_CONFIG || {};
+const statusEl = document.getElementById('status');
+const setStatus = (t, tone) => { statusEl.textContent = t; statusEl.className = 'status' + (tone ? ' is-' + tone : ''); };
+const LEC_CONTENT = 'cae6b0c6af164dc6f0b33a663005007491ec-content';
+function docUrl(id) {
+  const c = cfg();
+  return 'https://firestore.googleapis.com/v1/projects/' + c.projectId + '/databases/(default)/documents/boards/' + id + '?key=' + c.apiKey;
+}
+document.getElementById('uploadForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw').value;
+  const file = document.getElementById('file').files[0];
+  const target = document.getElementById('target').value;
+  if (!pw || !file) { setStatus('اكتب كلمة السر واختار الملف.', 'bad'); return; }
+  setStatus('بشفّر…');
+  try {
+    const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
+    const value = JSON.parse(await file.text());
+    const box = await encryptJson(key, value);
+    const id = target === 'lec' ? LEC_CONTENT : cfg().contentDoc;
+    const res = await fetch(docUrl(id), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: { iv: { stringValue: box.iv }, ct: { stringValue: box.ct }, ts: { integerValue: String(Date.now()) } } })
+    });
+    if (!res.ok) throw new Error('upload ' + res.status);
+    setStatus('اترفع. افتح الصفحة وادخل بنفس كلمة السر.', 'good');
+  } catch (e) {
+    setStatus('فشل: ' + (e && e.message ? e.message : e), 'bad');
+  }
+});
+</script>
+</body>
+</html>
