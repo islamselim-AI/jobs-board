@@ -1,4 +1,5 @@
 const { PLATFORMS, EXTRAS, DEFAULT_MARKS, LEVEL_LABEL } = window.__CONTENT;
+const UPWORK = window.__CONTENT.UPWORK || [];
 
 const T = {
   'a11y.skip': { ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' },
@@ -75,6 +76,11 @@ function missingList(e) {
 }
 
 const SECTIONS = {
+  uw: [
+    { key: 'platform', title: { ar: 'المنصة', en: 'The platform' }, sub: { ar: 'حسابك، عمولتك، وطريقة قبضك من مصر.', en: 'Your account, fee and payout.' } },
+    { key: 'jobs', title: { ar: 'فرص مفتوحة ليك دلوقتي', en: 'Open to you now' }, sub: { ar: 'إعلانات حقيقية شوفتها من حسابك، مرتبة بالأهم والأحدث، وكل واحدة معاها مسودة عرض جاهزة.', en: 'Real jobs seen from your account, ranked, each with a proposal draft.' } },
+    { key: 'aside', title: { ar: 'إعلانات مقفولة عليك', en: 'Closed to you' }, sub: { ar: 'إعلانات حقيقية بس مكتوب عليها دولة مش دولتك — عشان تعرف شكل اللي بيفوتك.', en: 'Real jobs restricted to a country you are not in.' } }
+  ],
   ar: [
     { key: 'sell', title: { ar: 'بيع خدمة جاهزة', en: 'Selling a service' }, sub: { ar: 'بتنشر خدمة بسعر، والمشتري بيشتريها من غير مفاوضات. أسرع طريق لأول دخل، وسقف السعر محدود.', en: 'You publish a service at a price and the buyer takes it.' } },
     { key: 'bid', title: { ar: 'مزايدة على طلب', en: 'Bidding on a request' }, sub: { ar: 'حد عنده مشروع بينشره، وأنت بتقدّم عرض. الفلوس أعلى، والمنافسة على العرض موجودة.', en: 'Someone posts a project and you bid.' } },
@@ -136,6 +142,9 @@ function card(e, pos) {
   const body = (blocked ? '' : '<p class="org-what">' + esc(tr(e.what)) + '</p><p class="job-why"><b>' + esc(T['lbl.why'][lang]) + ': </b>' + esc(tr(e.why)) + '</p>') +
     (e.fact ? '<p class="org-fact"><b>' + esc(T['lbl.fees'][lang]) + ': </b>' + esc(tr(e.fact)) + '</p>' : '') +
     (blocked ? '' : metaStrip(e.id)) +
+    (e.proposal ? '<div class="proposal"><div class="prop-head">' + (lang === 'ar' ? 'مسودة العرض — إنجليزي، جاهزة تبعتها من حسابك' : 'Proposal draft') + '</div>' +
+      '<pre class="prop-body">' + esc(e.proposal) + '</pre>' +
+      '<button type="button" class="copy-btn" data-copy="' + e.id + '">' + (lang === 'ar' ? 'انسخ النص' : 'Copy') + '</button></div>' : '') +
     '<div class="job-links">' + linkButtons(e.links) + '</div>';
   return '<article class="' + cls + '" data-key="' + e.id + '">' +
     '<div class="job-top"><button type="button" class="drag-handle" data-drag="' + e.id + '" aria-label="' + esc(T['lbl.drag'][lang]) + '">⠿</button>' + head + '</div>' +
@@ -164,8 +173,9 @@ function sortList(tab, list) {
 function renderTab(side) {
   const list = el(side + 'List');
   let pos = 0, html = '';
+  const pool = (side === 'uw') ? PLATFORMS.concat(UPWORK) : PLATFORMS;
   SECTIONS[side].forEach((sec) => {
-    const items = PLATFORMS.filter((e) => e.side === side && e.mode === sec.key && !board.hidden[e.id]);
+    const items = pool.filter((e) => e.side === side && e.mode === sec.key && !board.hidden[e.id]);
     if (!items.length) return;
     const sorted = sortList(side + '-' + sec.key, items);
     html += '<section class="group" data-group="' + sec.key + '">' +
@@ -184,8 +194,9 @@ function statTile(num, label) {
 
 function render() {
   renderTab('ar'); renderTab('gl');
-  ['ar', 'gl'].forEach((side) => {
-    const items = PLATFORMS.filter((e) => e.side === side && !board.hidden[e.id]);
+  ['uw', 'ar', 'gl'].forEach((side) => {
+    const pool2 = (side === 'uw') ? PLATFORMS.concat(UPWORK) : PLATFORMS;
+    const items = pool2.filter((e) => e.side === side && !board.hidden[e.id]);
     const live = items.filter((e) => e.mode !== 'aside');
     const aside = items.filter((e) => e.mode === 'aside');
     el(side + 'Stats').innerHTML =
@@ -224,6 +235,12 @@ function onClick(ev) {
     SECTIONS[side].forEach((sec) => { delete board.order[side + '-' + sec.key]; touch('o', side + '-' + sec.key); });
     PLATFORMS.filter((e) => e.side === side).forEach((e) => { delete board.marks[e.id]; delete board.hidden[e.id]; touch('m', e.id); touch('h', e.id); });
     persist(); render(); return;
+  }
+  const cp = ev.target.closest('.copy-btn');
+  if (cp) {
+    const item = UPWORK.find((j) => j.id === cp.dataset.copy);
+    if (item && navigator.clipboard) navigator.clipboard.writeText(item.proposal).then(() => { cp.textContent = '✓'; setTimeout(() => { cp.textContent = (lang === 'ar' ? 'انسخ النص' : 'Copy'); }, 1500); });
+    return;
   }
   const exp = ev.target.closest('.expand-btn');
   if (exp) { toggleExpand(exp.closest('.job-card'), exp); }
@@ -272,10 +289,10 @@ function applyLang(next) {
   render();
 }
 
-const ROUTES = ['ar', 'gl'];
+const ROUTES = ['uw', 'ar', 'gl'];
 function go() {
   const want = (location.hash || '').replace('#/', '').trim();
-  const route = ROUTES.includes(want) ? want : 'ar';
+  const route = ROUTES.includes(want) ? want : 'uw';
   document.querySelectorAll('.page').forEach((p) => p.classList.toggle('is-live', p.dataset.page === route));
   document.querySelectorAll('.tab').forEach((t) => {
     const on = t.dataset.route === route;
