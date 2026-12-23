@@ -34,6 +34,16 @@
   .choice.is-free .choice-cta{background:linear-gradient(90deg,#EC4899,#F472B6)}
   .counts{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;color:#5A6B85;font-size:14px;font-weight:700}
   .home-foot{padding:34px 0 60px;color:#8794A8;font-size:13.5px}
+
+  .unlock{max-width:520px;margin:8px 0 30px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 40px rgba(15,37,64,.07)}
+  .unlock h2{font-size:24px;color:var(--navy);margin:0 0 8px}
+  .unlock p{color:#5A6B85;font-size:15.5px;line-height:1.8;margin:0 0 14px}
+  .unlock form{display:flex;gap:10px}
+  .unlock input{flex:1;padding:13px 15px;border:1.6px solid #DCE6F3;border-radius:12px;font-size:16px}
+  .unlock button{padding:13px 22px;border:0;border-radius:12px;color:#fff;font-weight:800;font-size:16px;background:linear-gradient(90deg,#0EA5E9,#EC4899);cursor:pointer}
+  .unlock-status{margin:12px 0 0;font-weight:700;font-size:14.5px;min-height:20px;color:#0E7A55}
+  .unlock-status.is-bad{color:#B00020}
+  .choice.is-locked{opacity:.55;pointer-events:none;filter:saturate(.6)}
 </style>
 </head>
 <body>
@@ -85,7 +95,55 @@
     </a>
   </section>
 
+
+  <section class="unlock" id="unlockBox">
+    <h2>افتح الموقع</h2>
+    <p>النصين مشفّرين بكلمة سر واحدة. اكتبها هنا مرة واحدة، وهما يفتحوا الاتنين.</p>
+    <form id="unlockForm">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="كلمة السر" required>
+      <button type="submit">افتح</button>
+    </form>
+    <p class="unlock-status" id="unlockStatus"></div>
+  </section>
   <p class="home-foot">الصفحتين خاصين: العلامات والترتيب بيتحفظوا بكلمة السر بتاعتك، والمحتوى نفسه مش بيظهر لحد.</p>
 </main>
+
+<script type="module">
+import { deriveKey, decryptJson } from './crypto.js';
+const LEC_CONTENT = 'cae6b0c6af164dc6f0b33a663005007491ec-content';
+const cfg = { salt: 'bdD5LpaIjThT59LV8kPwig==', iterations: 250000, projectId: 'islam-jobs-board', apiKey: 'AIzaSyBV5fYEeZYX6wC1xHw7M3Hltzk5jkU2Y7w' };
+const statusEl = document.getElementById('unlockStatus');
+const cards = [...document.querySelectorAll('a.choice')];
+const setLocked = (on) => cards.forEach((c) => c.classList.toggle('is-locked', on));
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function unlock(pw) {
+  const key = await deriveKey(pw, cfg.salt, cfg.iterations);
+  const url = 'https://firestore.googleapis.com/v1/projects/' + cfg.projectId + '/databases/(default)/documents/boards/' + LEC_CONTENT + '?key=' + cfg.apiKey;
+  const res = await fetch(url, { cache: 'no-store' });
+  if (!res.ok) throw new Error('read ' + res.status);
+  const j = await res.json(); const f = j.fields || {};
+  if (!f.iv || !f.ct) throw new Error('empty');
+  await decryptJson(key, { iv: f.iv.stringValue, ct: f.ct.stringValue });
+  const raw = b64(await crypto.subtle.exportKey('raw', key));
+  localStorage.setItem('jobs-key.v1', raw);
+  localStorage.setItem('fr-key.v1', raw);
+  return true;
+}
+document.getElementById('unlockForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  statusEl.className = 'unlock-status';
+  statusEl.textContent = 'بفتح…';
+  try {
+    await unlock(document.getElementById('pw').value);
+    statusEl.textContent = 'اتفتح. اختار النص اللي عايزه.';
+    setLocked(false);
+  } catch (e) {
+    statusEl.className = 'unlock-status is-bad';
+    statusEl.textContent = 'كلمة السر غلط.';
+    setLocked(true);
+  }
+});
+setLocked(true);
+</script>
 </body>
 </html>
