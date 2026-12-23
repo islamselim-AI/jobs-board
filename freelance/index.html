@@ -194,8 +194,6 @@
   </div>
 </div>
 <script src="./site-config.js"></script>
-<script src="./content.js"></script>
-<script src="./upwork-data.js"></script>
 <script type="module">
 import { deriveKey, encryptJson, decryptJson } from '../crypto.js';
 const CACHE = 'fr-board.v1', KEYC = 'fr-key.v1';
@@ -248,6 +246,11 @@ async function get() {
   const box = await readDoc(c.docId); if (!box) return null;
   return decryptJson(keyRef, box);
 }
+async function getContent() {
+  const c = cfg(); if (!c.projectId || !keyRef) return null;
+  const box = await readDoc(c.contentDoc); if (!box) return null;
+  return decryptJson(keyRef, box);
+}
 function save(state) {
   try { localStorage.setItem(CACHE, JSON.stringify(state)); } catch (e) {}
   const c = cfg(); if (!c.projectId || !keyRef) return;
@@ -260,7 +263,7 @@ function save(state) {
     } catch (e) { window.__STORE_STATE = 'offline'; }
   }, 400);
 }
-window.__STORE = { local, get, save, merge };
+window.__STORE = { local, get, save, merge, getContent };
 
 const $ = (id) => document.getElementById(id);
 function setStatus(t, tone) { const el = $('lockStatus'); el.textContent = t || ''; el.className = 'lock-status' + (tone ? ' is-' + tone : ''); }
@@ -274,6 +277,11 @@ function showApp() {
 async function importKey(rawB64) { return crypto.subtle.importKey('raw', Uint8Array.from(atob(rawB64), (c) => c.charCodeAt(0)), { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']); }
 async function startWithKey(key, remember) {
   keyRef = key;
+  let content = null;
+  try { content = await getContent(); } catch (e) { setStatus('مش قادر أقرا المحتوى المشفّر. اتأكد من كلمة السر.', 'bad'); return false; }
+  if (!content) { setStatus('المحتوى المشفّر لسه مش مرفوع. افتح admin.html وارفع ملف freelance-content.json بنفس كلمة السر.', 'bad'); return false; }
+  window.__CONTENT = content;
+  window.__CONTENT_UPWORK = content.UPWORK || [];
   if (remember) { try { const raw = await crypto.subtle.exportKey('raw', key); localStorage.setItem(KEYC, btoa(String.fromCharCode(...new Uint8Array(raw)))); } catch (e) {} }
   showApp(); wireBar();
   return true;
