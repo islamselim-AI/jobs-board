@@ -4,5 +4,6 @@ window.__SITE_CONFIG = {
   iterations: 250000,
   projectId: 'islam-jobs-board',
   apiKey: 'AIzaSyBV5fYEeZYX6wC1xHw7M3Hltzk5jkU2Y7w',
-  docId: 'fr-board-2026-12-23-a7f3c1'
+  docId: 'fr-board-2026-12-23-a7f3c1',
+  contentDoc: 'fr-content-2026-12-23-a7f3c1'
 };
