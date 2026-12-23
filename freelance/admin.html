@@ -9,9 +9,11 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#f6f9fe;color:#0f2540;margin:0;padding:24px;line-height:1.7}
 .wrap{max-width:640px;margin:0 auto;background:#fff;border:1px solid #dce6f3;border-radius:16px;padding:24px}
 h1{font-size:22px;margin:0 0 12px}
+h2{font-size:17px;margin:26px 0 8px;padding-top:18px;border-top:1px solid #e7eef8}
 label{display:block;font-weight:700;margin:14px 0 6px}
 input[type=password],input[type=file],select{width:100%;padding:10px 12px;border:1.5px solid #dce6f3;border-radius:10px;font-size:15px;background:#fff}
 button{margin-top:16px;padding:12px 18px;border:0;border-radius:10px;background:#0b6bcb;color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+button.alt{background:#0e7a55}
 .status{margin-top:14px;font-weight:700}
 .status.is-bad{color:#b00020}
 .status.is-good{color:#0e7a55}
@@ -35,40 +37,135 @@ small{color:#5A6B85}
     <button type="submit">شفّر وارفع</button>
   </form>
   <div class="status" id="status"></div>
+
+  <h2>إضافة منصة مدربي لصفحة المحاضرة</h2>
+  <p><small>بيدخل على محتوى المحاضرة المشفّر بكلمة السر، يضيف منصة «مدربي» في قسم منصات الخليج، ويرفعه تاني مشفّر. لو المنصة موجودة بالفعل مش هيعمل حاجة.</small></p>
+  <form id="patchForm">
+    <label for="pw2">كلمة السر</label>
+    <input id="pw2" type="password" autocomplete="current-password" required>
+    <button class="alt" type="submit">أضف منصة مدربي</button>
+  </form>
+  <div class="status" id="status2"></div>
+
   <p><small>لو نسي كلمة السر: ارفع الملف تاني بكلمة سر جديدة. مش هتخسر حاجة.</small></p>
 </div>
 <script src="./site-config.js"></script>
 <script type="module">
-import { deriveKey, encryptJson } from '../crypto.js';
+import { deriveKey, encryptJson, decryptJson } from '../crypto.js';
 const cfg = () => window.__SITE_CONFIG || {};
-const statusEl = document.getElementById('status');
-const setStatus = (t, tone) => { statusEl.textContent = t; statusEl.className = 'status' + (tone ? ' is-' + tone : ''); };
 const LEC_CONTENT = 'cae6b0c6af164dc6f0b33a663005007491ec-content';
+const MODARBY_ID = 'modarby';
+
+function setStatus(elId, t, tone) {
+  const el = document.getElementById(elId);
+  el.textContent = t;
+  el.className = 'status' + (tone ? ' is-' + tone : '');
+}
 function docUrl(id) {
   const c = cfg();
   return 'https://firestore.googleapis.com/v1/projects/' + c.projectId + '/databases/(default)/documents/boards/' + id + '?key=' + c.apiKey;
 }
+async function readBox(id) {
+  const res = await fetch(docUrl(id), { cache: 'no-store' });
+  if (!res.ok) throw new Error('read ' + res.status);
+  const j = await res.json();
+  const f = j.fields || {};
+  if (!f.iv || !f.ct) throw new Error('المستند مش مشفّر');
+  return { iv: f.iv.stringValue, ct: f.ct.stringValue };
+}
+async function writeBox(id, box) {
+  const res = await fetch(docUrl(id), {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields: { iv: { stringValue: box.iv }, ct: { stringValue: box.ct }, ts: { integerValue: String(Date.now()) } } })
+  });
+  if (!res.ok) throw new Error('write ' + res.status);
+}
+
+/* يضيف بطاقة مدربي لمصفوفة GULF وبياناتها لـ EXTRAS. بيرجع false لو موجودة. */
+function addModarbyCard(content) {
+  const card = {
+    id: MODARBY_ID,
+    place: { ar: 'السعودية — منصة دروس خصوصية معتمدة', en: 'Saudi Arabia — accredited tutoring marketplace' },
+    name: 'مدربي (modarby.com)',
+    what: {
+      ar: 'منصة سعودية معتمدة من المركز الوطني للتعليم الإلكتروني (رقم Q0100008922250)، بتربط المدرس بالطالب في المراحل الثانوية والجامعية أونلاين، والحجز فوري والساعة بتتحاسب لوحدها.',
+      en: 'Saudi tutoring marketplace accredited by the National Center for e-Learning (Q0100008922250). Students book a tutor online by the hour, immediately.'
+    },
+    why: {
+      ar: 'بتشتغل بالعربي والإنجليزي، وفيها أكتر من ١٥٠٠ مدرس من الوطن العربي — يعني مش مقتصرة على السعوديين. بس القبول مش مضمون: بيراجعوا الملف والفيديو التعريفي قبل ما يظهر لك طلبة.',
+      en: 'Arabic and English, 1,500+ tutors from across the Arab world, so it is not Saudis-only. Approval is required: they review the profile and an intro video.'
+    },
+    fact: {
+      ar: 'العمولة ٣٠٪ على كل حصة، وبتنزل لـ٥٪ على الطلبة اللي تجيبهم بنفسك، وكمان ١٠٪ على حصص الطلبة دول مع مدرسين تانيين. سعر الساعة انت اللي بتحدده. طريقة الدفع وشرط الإقامة للسعودية لسه مش متأكدين منهم — اسأل المنصة قبل ما تعتمد عليها.',
+      en: 'Commission is 30% per lesson, 5% for students you bring yourself, plus 10% on those students’ lessons with other tutors. You set the hourly price. Payout method and any Saudi residency requirement are not confirmed yet.'
+    },
+    links: [
+      { label: { ar: 'صفحة الانضمام كمدرس', en: 'Instructor signup' }, href: 'https://www.modarby.com/ar/instructor-signup', primary: true },
+      { label: { ar: 'الموقع', en: 'Website' }, href: 'https://www.modarby.com/ar' }
+    ],
+    status: 'open'
+  };
+  const extras = {
+    apply: {
+      ar: 'من التطبيق: رقم واتساب + كود تحقق، بعدها ملف فيه المواد والمراحل وسعر الساعة، وفيديو تعريفي دقيقتين، وبعدها موافقة المنصة.',
+      en: 'Through the app: WhatsApp number plus a code, then a profile with subjects, stages and hourly price, a two-minute intro video, then their approval.'
+    },
+    level: 'medium',
+    difficulty: { ar: 'القبول مش مضمون: بيراجعوا الملف والفيديو قبل ما يظهر لك طلبة.', en: 'Approval is not guaranteed: they review the profile and video first.' },
+    online: { ar: 'أونلاين بالكامل', en: 'Fully online' }
+  };
+
+  if (!Array.isArray(content.GULF)) content.GULF = [];
+  const exists = content.GULF.some((i) => i && (i.id === MODARBY_ID || (typeof i.name === 'string' && i.name.indexOf('مدربي') === 0)));
+  if (!exists) content.GULF.push(card);
+  if (!content.EXTRAS) content.EXTRAS = {};
+  content.EXTRAS[MODARBY_ID] = extras;
+  return !exists;
+}
+
+window.__addModarbyCard = addModarbyCard;
+
 document.getElementById('uploadForm').addEventListener('submit', async (ev) => {
   ev.preventDefault();
   const pw = document.getElementById('pw').value;
   const file = document.getElementById('file').files[0];
   const target = document.getElementById('target').value;
-  if (!pw || !file) { setStatus('اكتب كلمة السر واختار الملف.', 'bad'); return; }
-  setStatus('بشفّر…');
+  if (!pw || !file) { setStatus('status', 'اكتب كلمة السر واختار الملف.', 'bad'); return; }
+  setStatus('status', 'بشفّر…');
   try {
     const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
     const value = JSON.parse(await file.text());
     const box = await encryptJson(key, value);
-    const id = target === 'lec' ? LEC_CONTENT : cfg().contentDoc;
-    const res = await fetch(docUrl(id), {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ fields: { iv: { stringValue: box.iv }, ct: { stringValue: box.ct }, ts: { integerValue: String(Date.now()) } } })
-    });
-    if (!res.ok) throw new Error('upload ' + res.status);
-    setStatus('اترفع. افتح الصفحة وادخل بنفس كلمة السر.', 'good');
+    await writeBox(target === 'lec' ? LEC_CONTENT : cfg().contentDoc, box);
+    setStatus('status', 'اترفع. افتح الصفحة وادخل بنفس كلمة السر.', 'good');
   } catch (e) {
-    setStatus('فشل: ' + (e && e.message ? e.message : e), 'bad');
+    setStatus('status', 'فشل: ' + (e && e.message ? e.message : e), 'bad');
+  }
+});
+
+document.getElementById('patchForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw2').value;
+  if (!pw) { setStatus('status2', 'اكتب كلمة السر.', 'bad'); return; }
+  setStatus('status2', 'بفتح المحتوى المشفّر…');
+  try {
+    const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
+    const box = await readBox(LEC_CONTENT);
+    let content;
+    try {
+      content = await decryptJson(key, box);
+    } catch (e) {
+      setStatus('status2', 'كلمة السر غلط. جرّب تاني.', 'bad');
+      return;
+    }
+    const added = addModarbyCard(content);
+    if (!added) { setStatus('status2', 'منصة مدربي موجودة بالفعل في صفحة المحاضرة.', 'good'); return; }
+    const out = await encryptJson(key, content);
+    await writeBox(LEC_CONTENT, out);
+    setStatus('status2', 'اتضافت منصة مدربي في قسم منصات الخليج. افتح صفحة المحاضرة وادخل بكلمة السر.', 'good');
+  } catch (e) {
+    setStatus('status2', 'فشل: ' + (e && e.message ? e.message : e), 'bad');
   }
 });
 </script>
