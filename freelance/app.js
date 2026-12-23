@@ -1,5 +1,5 @@
 const { PLATFORMS, EXTRAS, DEFAULT_MARKS, LEVEL_LABEL } = window.__CONTENT;
-const UPWORK = window.__CONTENT.UPWORK || [];
+const UPWORK = window.__CONTENT_UPWORK || [];
 
 const T = {
   'a11y.skip': { ar: 'تخطَّ إلى المحتوى', en: 'Skip to content' },
@@ -78,8 +78,11 @@ function missingList(e) {
 const SECTIONS = {
   uw: [
     { key: 'platform', title: { ar: 'المنصة', en: 'The platform' }, sub: { ar: 'حسابك، عمولتك، وطريقة قبضك من مصر.', en: 'Your account, fee and payout.' } },
-    { key: 'jobs', title: { ar: 'فرص مفتوحة ليك دلوقتي', en: 'Open to you now' }, sub: { ar: 'إعلانات حقيقية شوفتها من حسابك، مرتبة بالأهم والأحدث، وكل واحدة معاها مسودة عرض جاهزة.', en: 'Real jobs seen from your account, ranked, each with a proposal draft.' } },
-    { key: 'aside', title: { ar: 'إعلانات مقفولة عليك', en: 'Closed to you' }, sub: { ar: 'إعلانات حقيقية بس مكتوب عليها دولة مش دولتك — عشان تعرف شكل اللي بيفوتك.', en: 'Real jobs restricted to a country you are not in.' } }
+    { key: 'excel', title: { ar: 'Excel', en: 'Excel' }, sub: { ar: 'ملفات ومعادلات وموديلات وتقارير — أقرب حاجة لخبرتك اليومية.', en: 'Spreadsheets and models.' } },
+    { key: 'sql', title: { ar: 'SQL وقواعد البيانات', en: 'SQL & databases' }, sub: { ar: 'استعلامات وتنضيف بيانات وقواعد.', en: 'Queries and databases.' } },
+    { key: 'python', title: { ar: 'Python', en: 'Python' }, sub: { ar: 'سكريبتات وأتمتة وواجهات API.', en: 'Scripts and automation.' } },
+    { key: 'entry', title: { ar: 'إدخال البيانات', en: 'Data entry' }, sub: { ar: 'شغل إدخال وتنظيم بيانات — أقل سعر بس أسرع أول تقييم.', en: 'Data entry work.' } },
+    { key: 'aivideo', title: { ar: 'فيديو AI', en: 'AI video' }, sub: { ar: 'توليد فيديو بالذكاء الاصطناعي — خط السوق اللي بيكبر.', en: 'AI generated video.' } }
   ],
   ar: [
     { key: 'sell', title: { ar: 'بيع خدمة جاهزة', en: 'Selling a service' }, sub: { ar: 'بتنشر خدمة بسعر، والمشتري بيشتريها من غير مفاوضات. أسرع طريق لأول دخل، وسقف السعر محدود.', en: 'You publish a service at a price and the buyer takes it.' } },
@@ -197,6 +200,14 @@ function render() {
   ['uw', 'ar', 'gl'].forEach((side) => {
     const pool2 = (side === 'uw') ? PLATFORMS.concat(UPWORK) : PLATFORMS;
     const items = pool2.filter((e) => e.side === side && !board.hidden[e.id]);
+    if (side === 'uw') {
+      const cnt = (m) => items.filter((e) => e.mode === m).length;
+      el('uwStats').innerHTML =
+        statTile(items.filter((e) => e.mode !== 'platform').length, lang === 'ar' ? 'طلب مفتوح' : 'open requests') +
+        statTile(cnt('excel'), 'Excel') + statTile(cnt('sql'), 'SQL') + statTile(cnt('python'), 'Python') +
+        statTile(cnt('entry'), lang === 'ar' ? 'إدخال بيانات' : 'Data entry') + statTile(cnt('aivideo'), 'AI video');
+      return;
+    }
     const live = items.filter((e) => e.mode !== 'aside');
     const aside = items.filter((e) => e.mode === 'aside');
     el(side + 'Stats').innerHTML =
