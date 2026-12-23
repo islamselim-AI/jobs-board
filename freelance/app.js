@@ -38,6 +38,7 @@ const T = {
   'f.data': { ar: 'تحليل بيانات', en: 'Data analysis' },
   'f.teaching': { ar: 'تدريس وشرح', en: 'Teaching' },
   'f.video': { ar: 'صور وفيديو AI', en: 'AI visuals' },
+  'f.arabic': { ar: 'العربي مع AI', en: 'Arabic & AI' },
   'st.platforms': { ar: 'منصة', en: 'platforms' },
   'st.start': { ar: 'ابدأ بيها', en: 'start here' },
   'st.checked': { ar: 'آخر فحص', en: 'checked' },
@@ -94,6 +95,7 @@ const SECTIONS = {
   gl: [
     { key: 'sell', title: { ar: 'بيع خدمة جاهزة', en: 'Selling a service' }, sub: { ar: 'منصات بتشتري منك خدمة جاهزة بالدولار. أول شغل أسرع، لكن السعر محدود بالمنافسة.', en: 'Sell a packaged service for dollars.' } },
     { key: 'bid', title: { ar: 'مزايدة على طلب', en: 'Bidding on a request' }, sub: { ar: 'إعلانات مشاريع بتقدّم عليها بعرض. أعلى فلوس في السوق، وأصعب بداية.', en: 'Bid on posted projects.' } },
+    { key: 'arabic', title: { ar: 'العربي مع AI', en: 'Arabic with AI' }, sub: { ar: 'شغل بيتباع فيه لغتك العربية نفسها: تقييم وتدريب موديلات AI — أعلى سعر في الساعة على الصفحة.', en: 'Work where your Arabic is the product: evaluating and training AI models.' } },
     { key: 'aside', title: { ar: 'اتفحصت واترفضت', en: 'Checked and set aside' }, sub: { ar: 'إعلانات ومنصات حقيقية اتفحصت واترفضت، والسبب مكتوب على كل واحد.', en: 'Checked and set aside, with the reason.' } }
   ]
 };
