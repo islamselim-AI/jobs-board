@@ -193,7 +193,7 @@ function statTile(num, label) {
 }
 
 function render() {
-  renderTab('ar'); renderTab('gl');
+  renderTab('uw'); renderTab('ar'); renderTab('gl');
   ['uw', 'ar', 'gl'].forEach((side) => {
     const pool2 = (side === 'uw') ? PLATFORMS.concat(UPWORK) : PLATFORMS;
     const items = pool2.filter((e) => e.side === side && !board.hidden[e.id]);
