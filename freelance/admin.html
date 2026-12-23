@@ -47,6 +47,15 @@ small{color:#5A6B85}
   </form>
   <div class="status" id="status2"></div>
 
+  <h2>إضافة قسم «العربي مع AI» لصفحة العمل الحر</h2>
+  <p><small>بيدخل على محتوى صفحة العمل الحر المشفّر بكلمة السر، ويضيف قسم جديد فيه أربع بطاقات: Mercor وMeridial وOpenTrain، وVolga في قسم «اتفحصت واترفضت» بسبب السعر. لو القسم موجود بالفعل مش هيعمل حاجة.</small></p>
+  <form id="arabicForm">
+    <label for="pw3">كلمة السر</label>
+    <input id="pw3" type="password" autocomplete="current-password" required>
+    <button class="alt" type="submit">أضف قسم العربي مع AI</button>
+  </form>
+  <div class="status" id="status3"></div>
+
   <p><small>لو نسي كلمة السر: ارفع الملف تاني بكلمة سر جديدة. مش هتخسر حاجة.</small></p>
 </div>
 <script src="./site-config.js"></script>
@@ -124,6 +133,153 @@ function addModarbyCard(content) {
   return !exists;
 }
 
+/* يضيف قسم «العربي مع AI» لصفحة العمل الحر. بيرجع عدد البطاقات اللي اتضافت. */
+const AR_CARDS = [
+  {
+    id: 'mercor-ar',
+    n: 21,
+    side: 'gl',
+    mode: 'arabic',
+    name: 'Mercor — Arabic Linguistic Expert',
+    place: { ar: 'عالمي — شغل AI بالعربي', en: 'Worldwide — Arabic AI work' },
+    what: {
+      ar: 'ميركور بتوصّل خبراء اللغة بمشاريع تدريب موديلات AI لمختبرات أبحاث. الشغل هنا لغوي بحت: تقييم نص عربي مولّد، تصحيح وإعادة صياغة، ووسم نحوي ودلالي.',
+      en: 'Mercor matches language experts to AI model training projects for research labs. The work is purely linguistic: grading generated Arabic text, editing and rewriting, grammatical and semantic annotation.'
+    },
+    why: {
+      ar: 'ده أنسب إعلان ليك على الصفحة كلها: عربي أصلي، و٢٠ سنة تدريس مواد عربية، وإنجليزي شغّال. مش مطلوب منك برمجة ولا أدوات — المطلوب حكمك اللغوي.',
+      en: 'The closest fit on this page: native Arabic, 20 years teaching Arabic-language material, working English. No programming or tools required — your linguistic judgment is the product.'
+    },
+    fact: {
+      ar: 'الإعلان معلن فيه ٤٠ دولار في الساعة. الدفع أسبوعي عبر Stripe أو Wise. مفيش شرط بلد. التقديم: سيرة، بعدها مقابلة AI على موقعهم، بعدها فورم. وعندهم كمان مجمع دائم للغة والصوت بأسعار ٣٥–٥٠ دولار في الساعة.',
+      en: '$40/hour stated on the posting. Weekly payout via Stripe or Wise. No country restriction. Apply with a CV, then an AI interview on their site, then a form. They also keep a standing language and audio pool at $35–50/hour.'
+    },
+    tag: { ar: 'أعلى سعر في الساعة', en: 'Highest hourly rate' },
+    tone: 'best',
+    match: { f: 'arabic', s: true },
+    links: [
+      { label: { ar: 'إعلان الخبير اللغوي', en: 'Arabic Linguistic Expert' }, href: 'https://work.mercor.com/jobs/list_AAABodVD0LKRYKowg_9PYaoR/arabic-linguistic-expert', primary: true },
+      { label: { ar: 'مجمع اللغة والصوت', en: 'Language & audio pool' }, href: 'https://work.mercor.com/jobs/list_AAABmaIrQyhTNuToUGtEb6Mf/arabic-bilingual-generalist' }
+    ]
+  },
+  {
+    id: 'meridial-ar',
+    n: 22,
+    side: 'gl',
+    mode: 'arabic',
+    name: 'Meridial — Arabic Language Specialist',
+    place: { ar: 'مصر — تدريب AI فريلانس', en: 'Egypt — freelance AI training' },
+    what: {
+      ar: 'مشروع تدريب موديلات: بتحادث الموديل في مواضيع لغوية (فصحى مقابل عامية، ترجمة، غموض دلالي)، وتتحقق من الدقة، وتسجّل الأخطاء بشكل قابل للتكرار.',
+      en: 'Model training work: converse with the model on language scenarios (MSA versus dialect, translation, semantic ambiguity), verify accuracy, and log reproducible error traces.'
+    },
+    why: {
+      ar: 'مفتوح لمصر بالاسم. بيطلبو خبرة أكاديمية في اللغة العربية (ماجستير أو دكتوراه مثالية) وتحليل لغوي. خلفيتك في تدريس اللغة تنفع، بس مفيش ماجستير — فمتوقع سعر في وسط النطاق مش أعلاه.',
+      en: 'Open to Egypt by name. They want academic depth in Arabic (a master’s or PhD is ideal) and linguistic analysis. Your teaching background fits, but without a master’s expect the middle of the range, not the top.'
+    },
+    fact: {
+      ar: 'النطاق المعلن ٦–٦٥ دولار في الساعة، والسعر بيتحدد بعد التقييم حسب الخبرة والبلد. التقديم فورم Greenhouse. الكمبيوتر والإنترنت على حسابك.',
+      en: 'Stated range $6–65/hour, with the rate set after they evaluate experience and location. Apply on their Greenhouse form. You supply your own computer and internet.'
+    },
+    tag: { ar: 'مفتوح لمصر', en: 'Open to Egypt' },
+    match: { f: 'arabic', s: false },
+    links: [
+      { label: { ar: 'فورم التقديم', en: 'Application form' }, href: 'https://job-boards.eu.greenhouse.io/agency/jobs/4603921101', primary: true }
+    ]
+  },
+  {
+    id: 'opentrain-ar',
+    n: 23,
+    side: 'gl',
+    mode: 'arabic',
+    name: 'OpenTrain — Language Expert (Arabic)',
+    place: { ar: 'مصر — عقد بارت تايم', en: 'Egypt — part-time contract' },
+    what: {
+      ar: 'تقييم وترتيب ردود AI بالعربي والإنجليزي، وكتابة أمثلة ثنائية اللغة، وشرح سبب الحكم على كل رد.',
+      en: 'Review and rank Arabic and English AI responses, write bilingual examples, and explain the reasoning behind each judgment.'
+    },
+    why: {
+      ar: 'بيطلبو فصحى قوية ولهجة واحدة على الأقل، وإنجليزي C1، وخلفية في اللغة أو الترجمة أو الصحافة. أقرب حاجة للتصحيح والتدريس اللي بتعمله.',
+      en: 'They want strong MSA plus at least one dialect, C1 English, and a background in language, translation or journalism. Close to the correction and teaching work you already do.'
+    },
+    fact: {
+      ar: 'لحد ١٥ دولار في الساعة، بارت تايم بعقد. مفتوح لمصر والسعودية وجنوب أفريقيا. الإعلان منشور من يوليو ٢٠٢٦ — ممكن يكون تجميع مرشحين مش وظيفة فورية.',
+      en: 'Up to $15/hour, part-time contract. Open to Egypt, Saudi Arabia and South Africa. The posting is dated July 2026, so it may be a rolling pool rather than an active opening.'
+    },
+    tag: { ar: 'سعر أقل', en: 'Lower rate' },
+    match: { f: 'arabic', s: false },
+    links: [
+      { label: { ar: 'الإعلان', en: 'The posting' }, href: 'https://www.opentrain.ai/jobs/arabic-english-language-expert-for-ai-response-evaluation--cmrc2gw580004lp3lrj0x44hs/', primary: true }
+    ]
+  },
+  {
+    id: 'volga-ar',
+    n: 24,
+    side: 'gl',
+    mode: 'aside',
+    name: 'Volga Partners — Arabic L2 Specialist',
+    place: { ar: 'مصر — بس السعر واطي', en: 'Egypt — but the pay is low' },
+    what: {
+      ar: 'وسم لغوي، وتدقيق تفريغ صوتي، وتقييم مخرجات موديلات AI بالعربي، جوه مشروع بيغطي ٢٦ لغة.',
+      en: 'Linguistic tagging, transcription auditing and LLM output grading in Arabic, inside a 26-language project.'
+    },
+    why: {
+      ar: 'حقيقية ومفتوحة لمصر بالاسم، بس اتفحصت واترفضت: السعر المعلن للعربي ٤–٦ دولار في الساعة، والدوام ٨ ساعات يوميًا من الاثنين للجمعة، وفيه تقييمين غير مدفوعين قبل القبول. ده أقل من قيمة شغلك بكتير.',
+      en: 'Real and open to Egypt by name, but checked and set aside: Arabic pays $4–6/hour, the schedule is 8 hours a day Monday to Friday, and there are two unpaid assessments. Far below what your work is worth.'
+    },
+    fact: {
+      ar: 'مفتوح لمصر والمغرب والجزائر وتونس. الشغل على أجهزة الشركة. الدفع أسبوعي.',
+      en: 'Open to Egypt, Morocco, Algeria and Tunisia. Work is on company-issued devices. Weekly payment.'
+    },
+    tag: { ar: 'اترفضت — السعر', en: 'Set aside — pay' },
+    tone: 'warn',
+    match: { f: 'arabic', s: false },
+    links: [
+      { label: { ar: 'الإعلان', en: 'The posting' }, href: 'https://apply.workable.com/volga-partners/j/DD971F99A6/', primary: true }
+    ]
+  }
+];
+
+const AR_EXTRAS = {
+  'mercor-ar': {
+    apply: { ar: 'سيرة على موقع ميركور، بعدها مقابلة AI، بعدها فورم. مفيش حساب عندهم لسه.', en: 'CV on Mercor’s site, then an AI interview, then a form.' },
+    level: 'easy',
+    difficulty: { ar: 'المقابلة آلية وبتقيس لغتك وإنجليزيتك؛ التحدي إن المشاريع بتظهر على دفعات.', en: 'The interview is automated and tests your Arabic and English; projects arrive in batches.' },
+    online: { ar: 'أونلاين بالكامل', en: 'Fully online' }
+  },
+  'meridial-ar': {
+    apply: { ar: 'فورم Greenhouse: بيانات + سيرة، وبيسألوا عن الشهادات والخبرة اللغوية.', en: 'Greenhouse form: details plus CV, asking about degrees and language experience.' },
+    level: 'medium',
+    difficulty: { ar: 'بيرجّحوا الماجستير أو الدكتوراه، فملفك محتاج يبرز ٢٠ سنة تدريس لغة عربية بدل الشهادة الأكاديمية.', en: 'Master’s or PhD preferred, so your file has to lead with 20 years of teaching Arabic rather than a degree.' },
+    online: { ar: 'أونلاين بالكامل', en: 'Fully online' }
+  },
+  'opentrain-ar': {
+    apply: { ar: 'تسجيل على منصة OpenTrain وبعدها تقييم كتابي قصير.', en: 'Sign up on OpenTrain, then a short written assessment.' },
+    level: 'easy',
+    difficulty: { ar: 'السعر محدود بـ١٥ دولار، والاختيار على أساس التقييم الكتابي.', en: 'Capped at $15/hour, selected on the written assessment.' },
+    online: { ar: 'أونلاين بالكامل', en: 'Fully online' }
+  },
+  'volga-ar': {
+    apply: { ar: 'تقديم على Workable، بعدها تقييمين غير مدفوعين.', en: 'Apply on Workable, then two unpaid assessments.' },
+    level: 'medium',
+    difficulty: { ar: 'الدوام ٨ ساعات يوميًا، والسعر ٤–٦ دولار للساعة.', en: '8-hour weekday schedule at $4–6/hour.' },
+    online: { ar: 'أونلاين بالكامل', en: 'Fully online' }
+  }
+};
+
+function addArabicLane(content) {
+  if (!Array.isArray(content.PLATFORMS)) content.PLATFORMS = [];
+  if (!content.EXTRAS) content.EXTRAS = {};
+  let added = 0;
+  AR_CARDS.forEach((card) => {
+    const exists = content.PLATFORMS.some((i) => i && i.id === card.id);
+    if (!exists) { content.PLATFORMS.push(card); added += 1; }
+    content.EXTRAS[card.id] = AR_EXTRAS[card.id];
+  });
+  return added;
+}
+window.__addArabicLane = addArabicLane;
+
 window.__addModarbyCard = addModarbyCard;
 
 document.getElementById('uploadForm').addEventListener('submit', async (ev) => {
@@ -141,6 +297,31 @@ document.getElementById('uploadForm').addEventListener('submit', async (ev) => {
     setStatus('status', 'اترفع. افتح الصفحة وادخل بنفس كلمة السر.', 'good');
   } catch (e) {
     setStatus('status', 'فشل: ' + (e && e.message ? e.message : e), 'bad');
+  }
+});
+
+document.getElementById('arabicForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const pw = document.getElementById('pw3').value;
+  if (!pw) { setStatus('status3', 'اكتب كلمة السر.', 'bad'); return; }
+  setStatus('status3', 'بفتح محتوى صفحة العمل الحر…');
+  try {
+    const key = await deriveKey(pw, cfg().salt, cfg().iterations || 250000);
+    const box = await readBox(cfg().contentDoc);
+    let content;
+    try {
+      content = await decryptJson(key, box);
+    } catch (e) {
+      setStatus('status3', 'كلمة السر غلط. جرّب تاني.', 'bad');
+      return;
+    }
+    const added = addArabicLane(content);
+    if (!added) { setStatus('status3', 'قسم العربي مع AI موجود بالفعل.', 'good'); return; }
+    const out = await encryptJson(key, content);
+    await writeBox(cfg().contentDoc, out);
+    setStatus('status3', 'اتضاف قسم العربي مع AI بأربع بطاقات. افتح صفحة العمل الحر وادخل بكلمة السر.', 'good');
+  } catch (e) {
+    setStatus('status3', 'فشل: ' + (e && e.message ? e.message : e), 'bad');
   }
 });
 
