@@ -226,3 +226,41 @@ html[lang="ar"] .group-title{font-size:23px}
 .note-line{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#F6F9FE;border:1px solid #DCE6F3;color:#33415A;font-size:15px;line-height:1.6}
 
 .geo-chip{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;background:#FFF6E9;color:#8A5A00;border:1px solid #F4DFBC;white-space:nowrap}
+
+
+/* ===== 2026-12-24: card depth, spacing, smoother drag ===== */
+.job-list,.org-list{gap:22px;padding-inline:38px;column-gap:38px}
+@media (max-width:760px){.job-list,.org-list{gap:18px;padding-inline:20px;column-gap:20px}}
+.group{perspective:1500px}
+.job-card,.org-card{
+  border-radius:18px;
+  transform:translateZ(0);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 2px 4px rgba(10,31,60,.07),
+    0 16px 28px -14px rgba(10,31,60,.32),
+    0 44px 72px -44px rgba(10,31,60,.55);
+  transition:transform .32s cubic-bezier(.22,.61,.36,1), box-shadow .32s ease, border-color .2s ease;
+  will-change:transform;
+}
+.job-card:not(.is-rejected):not(.is-done){background:linear-gradient(180deg,#FFFFFF 0%,#FCFDFF 55%,#F6FAFF 100%)}
+.job-card:not(.is-dragging):hover,.org-card:not(.is-dragging):hover{
+  transform:translateY(-3px) rotateX(1deg);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 2px 4px rgba(10,31,60,.07),
+    0 18px 32px -14px rgba(10,31,60,.30),
+    0 46px 70px -40px rgba(10,31,60,.45);
+}
+.job-card.is-dragging{
+  --drag-y:0px;
+  transform:translateY(var(--drag-y)) scale(1.015) rotate(-.4deg);
+  box-shadow:0 2px 4px rgba(10,31,60,.08), 0 26px 44px -18px rgba(10,31,60,.35), 0 60px 90px -50px rgba(10,31,60,.5);
+  border-color:var(--sky);opacity:1;z-index:8;
+}
+.drag-handle{width:38px;height:38px;font-size:17px;background:linear-gradient(180deg,#fff,#F3F8FF)}
+.drag-handle:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){
+  .job-card,.org-card,.drag-handle{transition:none}
+  .job-card:not(.is-dragging):hover,.org-card:hover{transform:none}
+}
