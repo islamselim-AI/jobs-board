@@ -271,19 +271,41 @@ function onDown(ev) {
   cardEl.classList.add('is-dragging');
   try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
 }
+
+function flipShift(list, before, skip) {
+  [...list.querySelectorAll('.job-card')].forEach((c) => {
+    if (c === skip) return;
+    const b = before.get(c);
+    if (b == null) return;
+    const d = b - c.getBoundingClientRect().top;
+    if (Math.abs(d) < 1) return;
+    c.style.transition = 'none';
+    c.style.transform = 'translateY(' + d + 'px)';
+    requestAnimationFrame(() => { c.style.transition = ''; c.style.transform = ''; });
+  });
+}
 function onMove(ev) {
   if (!drag) return;
   if (Math.abs(ev.clientY - drag.startY) > 6) drag.moved = true;
   if (!drag.moved) return;
+  const follow = Math.max(-26, Math.min(26, (ev.clientY - drag.startY) * 0.12));
+  drag.card.style.setProperty('--drag-y', follow + 'px');
   const cards = [...drag.list.querySelectorAll('.job-card')].filter((c) => c !== drag.card);
   let target = null;
   for (const c of cards) { const r = c.getBoundingClientRect(); if (ev.clientY < r.top + r.height / 2) { target = c; break; } }
-  if (target) drag.list.insertBefore(drag.card, target); else drag.list.appendChild(drag.card);
+  const next = target || null;
+  if (next === drag.card.nextElementSibling || (!next && drag.card === drag.list.lastElementChild)) return;
+  const before = new Map([...drag.list.querySelectorAll('.job-card')].map((c) => [c, c.getBoundingClientRect().top]));
+  if (next) drag.list.insertBefore(drag.card, next); else drag.list.appendChild(drag.card);
+  flipShift(drag.list, before, drag.card);
+  if (ev.clientY < 90) window.scrollBy(0, -12);
+  else if (ev.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
 }
 function onUp() {
   if (!drag) return;
   const { card: cardEl, list, moved } = drag;
   cardEl.classList.remove('is-dragging');
+  cardEl.style.removeProperty('--drag-y');
   drag = null;
   if (!moved) return;
   const side = list.closest('.page').dataset.page;
