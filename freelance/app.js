@@ -24,6 +24,7 @@ const T = {
   'lbl.onlineQ': { ar: 'عن بعد', en: 'Remote' },
   'lbl.why': { ar: 'ليه تهمك', en: 'Why it fits' },
   'lbl.fees': { ar: 'العمولة والقبض', en: 'Fees & payout' },
+  'lbl.jobFacts': { ar: 'البيانات', en: 'The facts' },
   'lbl.closedWhy': { ar: 'اترفضت لأن', en: 'Set aside because' },
   'miss.place': { ar: 'المكان', en: 'place' },
   'miss.pay': { ar: 'الفلوس', en: 'pay' },
@@ -39,6 +40,7 @@ const T = {
   'f.teaching': { ar: 'تدريس وشرح', en: 'Teaching' },
   'f.video': { ar: 'صور وفيديو AI', en: 'AI visuals' },
   'f.arabic': { ar: 'العربي مع AI', en: 'Arabic & AI' },
+  'f.web': { ar: 'تطوير ويب', en: 'Web development' },
   'st.platforms': { ar: 'منصة', en: 'platforms' },
   'st.start': { ar: 'ابدأ بيها', en: 'start here' },
   'st.checked': { ar: 'آخر فحص', en: 'checked' },
@@ -84,6 +86,7 @@ const SECTIONS = {
     { key: 'python', title: { ar: 'Python', en: 'Python' }, sub: { ar: 'سكريبتات وأتمتة وواجهات API.', en: 'Scripts and automation.' } },
     { key: 'entry', title: { ar: 'إدخال البيانات', en: 'Data entry' }, sub: { ar: 'شغل إدخال وتنظيم بيانات — أقل سعر بس أسرع أول تقييم.', en: 'Data entry work.' } },
     { key: 'aivideo', title: { ar: 'فيديو AI', en: 'AI video' }, sub: { ar: 'توليد فيديو بالذكاء الاصطناعي — خط السوق اللي بيكبر.', en: 'AI generated video.' } },
+    { key: 'web', title: { ar: 'الويب', en: 'Web' }, sub: { ar: 'ووردبريس وشوبيفاي وصفحات ومتاجر — شغل ويب مفتوح على أب ورك دلوقتي.', en: 'WordPress, Shopify and web builds open on Upwork now.' } },
     { key: 'aside', title: { ar: 'اتفحصت واترفضت', en: 'Checked and set aside' }, sub: { ar: 'إعلانات حقيقية اتفحصت واترفضت، والسبب مكتوب على كل واحد.', en: 'Real posts checked and set aside, each with its reason.' } }
   ],
   ar: [
@@ -146,7 +149,7 @@ function card(e, pos) {
     (tag ? '<div class="job-tags">' + tag + '</div>' : '') + '</div>';
   const reason = blocked ? '<p class="rej-reason"><b>' + esc(T['lbl.closedWhy'][lang]) + ': </b>' + esc(tr(e.why)) + '</p>' : '';
   const body = (blocked ? '' : '<p class="org-what">' + esc(tr(e.what)) + '</p><p class="job-why"><b>' + esc(T['lbl.why'][lang]) + ': </b>' + esc(tr(e.why)) + '</p>') +
-    (e.fact ? '<p class="org-fact"><b>' + esc(T['lbl.fees'][lang]) + ': </b>' + esc(tr(e.fact)) + '</p>' : '') +
+    (e.fact ? '<p class="org-fact"><b>' + esc(T[e.side === 'uw' ? 'lbl.jobFacts' : 'lbl.fees'][lang]) + ': </b>' + esc(tr(e.fact)) + '</p>' : '') +
     (blocked ? '' : metaStrip(e.id)) +
     (e.proposal ? '<div class="proposal"><div class="prop-head">' + (lang === 'ar' ? 'مسودة العرض — إنجليزي، جاهزة تبعتها من حسابك' : 'Proposal draft') + '</div>' +
       '<pre class="prop-body">' + esc(e.proposal) + '</pre>' +
