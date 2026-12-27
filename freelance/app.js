@@ -385,4 +385,4 @@ document.addEventListener('pointerup', onUp);
 document.addEventListener('pointercancel', onUp);
 
 const q = new URLSearchParams(location.search).get('lang');
-applyLang('ar'); go(); window.__APP_READY = true;
+loadBoard().then(() => { applyLang(q === 'en' ? 'en' : 'ar'); go(); window.__APP_READY = true; });
