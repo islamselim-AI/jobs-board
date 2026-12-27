@@ -41,10 +41,45 @@ const T = {
   'f.video': { ar: 'صور وفيديو AI', en: 'AI visuals' },
   'f.arabic': { ar: 'العربي مع AI', en: 'Arabic & AI' },
   'f.web': { ar: 'تطوير ويب', en: 'Web development' },
-  'st.platforms': { ar: 'منصة', en: 'platforms' },
+  'st.platforms': { ar: 'منصة وفرصة', en: 'platforms & openings' },
   'st.start': { ar: 'ابدأ بيها', en: 'start here' },
   'st.checked': { ar: 'آخر فحص', en: 'checked' },
-  'st.setaside': { ar: 'اترفضت', en: 'set aside' }
+  'st.setaside': { ar: 'اترفضت', en: 'set aside' },
+  "nav.uw": { ar: "Upwork", en: "Upwork" },
+  "uw.eyebrow": { ar: "من حسابك على Upwork — اتفحص 25 و27 ديسمبر 2026", en: "From your Upwork account — checked 25 and 27 December 2026" },
+  "uw.h1": { ar: "Upwork", en: "Upwork" },
+  "uw.lead": { ar: "المنصة الأولى في الفلوس، ومكانها لوحدها. تحت فيها الإعلانات الحقيقية اللي شوفتها من حسابك، مرتبة بالأهم والأحدث، وكل إعلان معاه مسودة عرض إنجليزي مكتوبة على مقاسه — انت بتقراها وتعدّلها وتبعتها بنفسك.", en: "The platform with the most money, on its own. Below are the real ads I saw from your account, ordered by importance and recency, and each ad comes with an English proposal draft written for it: you read it, edit it, and send it yourself." },
+  "uw.card.title": { ar: "قبل ما تصرف Connects", en: "Before you spend Connects" },
+  "uw.chip1": { ar: "اقرا سطر الدولة تحت العنوان", en: "Read the country line under the title" },
+  "uw.chip2": { ar: "عرض قصير مكتوب على الإعلان", en: "A short proposal written for that ad" },
+  "uw.chip3": { ar: "ابعت على اللي انت شايف إنك تكسبه", en: "Bid only on what you think you can win" },
+  "uw.list": { ar: "Upwork — الفرص والمسودات", en: "Upwork — openings and drafts" },
+  "uw.listSub": { ar: "كل كارت مقفول؛ دوس «التفاصيل» تفتح المطلوب والسبب ومسودة العرض. علّم «مهم» للأولوية، و«قدمت بالفعل» بعد ما تبعت.", en: "Every card is closed; press «Details» to open the ask, the reason and the proposal draft. Mark «Important» for priority, and «Account opened» once you have applied." },
+  "ar.eyebrow": { ar: "اتفحصت 23–27 ديسمبر 2026", en: "Checked 23-27 December 2026" },
+  "ar.h1": { ar: "العمل الحر بالعربي", en: "Freelance work in Arabic" },
+  "ar.lead": { ar: "المنصات العربية اللي بيجيلها شغل عن بعد، مقسومة بطريقتين: منصة تبيع عليها خدمة جاهزة، ومنصة بتزايد فيها على طلب حد نشر مشروعه. كل كارت فيه: بتاخد كام، وبتقبض إزاي من مصر، وبتعمل إيه أول ما تفتح حساب.", en: "The Arabic platforms where remote work actually arrives, split two ways: a platform where you sell a ready-made service, and a platform where you bid on a project someone posted. Every card says what you earn, how you get paid from Egypt, and what to do the moment you open an account." },
+  "ar.card.title": { ar: "اللي هتبيعه هنا", en: "What you sell here" },
+  "ar.chip1": { ar: "إكسل تحليلي وتقارير", en: "Analytical Excel and reports" },
+  "ar.chip2": { ar: "Power BI · SQL · Python", en: "Power BI · SQL · Python" },
+  "ar.chip3": { ar: "شرح وتدريب بالعربي", en: "Explaining and training in Arabic" },
+  "ar.chip4": { ar: "تنفيذ عن بعد من مصر", en: "Delivered remotely from Egypt" },
+  "ar.note": { ar: "السوق العربي في العمل الحر أغلبه منصتين لشركة حسوب: خمسات لبيع خدمة جاهزة، ومستقل للمزايدة على مشروع. الباقي شغل مباشر مع عملاء خليجيين، ووظايف شركات مش فريلانس.", en: "The Arabic freelance market is mostly two platforms from the Hsoub company: Khamsat for selling a ready service, and Mostaql for bidding on projects. The rest is direct work with Gulf clients, and company jobs rather than freelance." },
+  "ar.list": { ar: "المنصات بالعربي", en: "The platforms, in Arabic" },
+  "ar.listSub": { ar: "مرتبة من الأعلى قيمة ليك. الكارت مقفول وبين اسم المنصة وطريقتها؛ دوس «التفاصيل» تفتح العمولة والقبض والتقديم. علّم «قدمت بالفعل» لما تفتح حساب، و«مهم» لللي هتعمله الأول.", en: "Ordered from the highest value to you. Each card is closed and shows the platform and its method; press «Details» to open the commission, the payout and how to apply. Mark «Account opened» when you sign up, and «Important» for what you will do first." },
+  "gl.eyebrow": { ar: "اتفحصت 23 ديسمبر 2026", en: "Checked 23 December 2026" },
+  "gl.h1": { ar: "العمل الحر عالميًا", en: "Freelance work worldwide" },
+  "gl.lead": { ar: "المنصات العالمية اللي بتدفع بالدولار، وبرضه مقسومة بطريقتين: تبيع خدمة، أو تزايد على طلب. الفلوس هنا أعلى بكتير من العربي، والمنافسة أشد — وكل كارت بيقولك بتفتح حساب إزاي وبتقبض إزاي من مصر.", en: "The global platforms that pay in dollars, also split two ways: sell a service, or bid on a request. The money here is much higher than the Arabic side and the competition is harder, and every card tells you how to open an account and how to get paid from Egypt." },
+  "gl.card.title": { ar: "اللي بيتدفع فيه هناك", en: "What gets paid there" },
+  "gl.chip1": { ar: "داشبوردات Power BI", en: "Power BI dashboards" },
+  "gl.chip2": { ar: "إكسل وسكريبتات بايثون", en: "Excel and Python scripts" },
+  "gl.chip3": { ar: "جلسات شرح برمجة وقواعد بيانات", en: "Live sessions on programming and databases" },
+  "gl.chip4": { ar: "25–75 دولار للساعة في البيانات", en: "$25-75 an hour in data work" },
+  "gl.note": { ar: "أهم حاجة تعرفها: أب ورك فيه أعلى أسعار، بس كتير من إعلانات البيانات والـBI مكتوب عليها «للمقيمين في أمريكا فقط» — السطر ده تحت عنوان الإعلان، ولو موجود مش هتقدر تبعت عرض. اتفحصت النهارده وشوفتها بعيني.", en: "The most important thing to know: Upwork carries the highest rates, but many data and BI ads say «US residents only». That line sits under the ad title, and when it is there you cannot send a proposal. Checked today and seen with my own eyes." },
+  "gl.list": { ar: "المنصات العالمية", en: "The global platforms" },
+  "gl.listSub": { ar: "مرتبة من الأعلى قيمة ليك. كل كارت بيقولك العمولة والقبض وطريقة الاشتراك، وكمان اللي بيتطلب فيها من مجالك.", en: "Ordered from the highest value to you. Every card gives the commission, the payout and how to sign up, plus what gets asked for in your field." },
+  "foot.left": { ar: "كل عمولة وطريقة قبض اتفحصت من صفحة المنصة نفسها في 23 ديسمبر 2026.", en: "Every commission and payout method was checked on the platform's own page on 23 December 2026." },
+  "foot.right": { ar: "الأرقام بتتغير: لو لقيت رقم مختلف على المنصة، هو الصح.", en: "The numbers change: if you see a different figure on the platform, the platform is right." },
+  "uw.warn": { ar: "الإعلانات تحت اتفحصت واحدة واحدة من حسابك في 25 ديسمبر، واتعاد فحصها النهارده 27 ديسمبر: 28 إعلان لسه مفتوح، و4 اتقفلوا أو مش اتأكدوا فاتبدلوا بإعلانات مفتوحة. الإعلانات المقفولة على بلد تاني في قسم «اتفحصت واترفضت» بسببها.", en: "The ads below were checked one by one from your account on 25 December and re-checked today, 27 December: 28 are still open, and 4 had closed or could not be confirmed, so they were replaced with open ones. The ones locked to another country are in «Checked and set aside», with the reason." }
 };
 
 let lang = 'ar';
@@ -145,7 +180,7 @@ function card(e, pos) {
   const tag = (e.tag ? '<span class="job-tag is-' + (e.tone || 'open') + '">' + esc(tr(e.tag)) + '</span>' : '') + matchChip(e);
   const head = '<span class="job-num" aria-hidden="true">' + pos + '</span>' +
     '<div class="job-id"><span class="job-org">' + esc(tr(e.place)) + '</span>' +
-    '<h3 class="job-role">' + esc(e.name) + '</h3>' +
+    '<h3 class="job-role">' + esc(tr(e.name)) + '</h3>' +
     (tag ? '<div class="job-tags">' + tag + '</div>' : '') + '</div>';
   const reason = blocked ? '<p class="rej-reason"><b>' + esc(T['lbl.closedWhy'][lang]) + ': </b>' + esc(tr(e.why)) + '</p>' : '';
   const body = (blocked ? '' : '<p class="org-what">' + esc(tr(e.what)) + '</p><p class="job-why"><b>' + esc(T['lbl.why'][lang]) + ': </b>' + esc(tr(e.why)) + '</p>') +
@@ -220,7 +255,7 @@ function render() {
       statTile(live.length, T['st.platforms'][lang]) +
       statTile(live.filter((e) => markOf(e.id).done).length, T['lbl.done'][lang]) +
       statTile(aside.length, T['st.setaside'][lang]) +
-      '<div class="stat-tile"><span class="stat-num stat-date">' + (lang === 'ar' ? '23 ديسمبر' : '23 Dec') + '</span><span class="stat-label">' + esc(T['st.checked'][lang]) + ' 2026</span></div>';
+      '<div class="stat-tile"><span class="stat-num stat-date">' + (lang === 'ar' ? '27 ديسمبر' : '27 Dec') + '</span><span class="stat-label">' + esc(T['st.checked'][lang]) + ' 2026</span></div>';
   });
 }
 
@@ -350,4 +385,4 @@ document.addEventListener('pointerup', onUp);
 document.addEventListener('pointercancel', onUp);
 
 const q = new URLSearchParams(location.search).get('lang');
-loadBoard().then(() => { applyLang(q === 'en' ? 'en' : 'ar'); go(); window.__APP_READY = true; });
+applyLang('ar'); go(); window.__APP_READY = true;
