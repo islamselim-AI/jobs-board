@@ -30,10 +30,10 @@ button{margin-top:16px;padding:12px 18px;border:0;border-radius:10px;background:
   </form>
   <div class="status" id="status"></div>
 </div>
-<script src="site-config.js?v=2"></script>
+<script>window.__SITE_CONFIG = {salt: 'bdD5LpaIjThT59LV8kPwig==', iterations: 250000, projectId: 'islam-jobs-board', apiKey: 'AIzaSyBV5fYEeZYX6wC1xHw7M3Hltzk5jkU2Y7w', docId: 'cae6b0c6af164dc6f0b33a663005007491ec', contentDoc: 'cae6b0c6af164dc6f0b33a663005007491ec-content'};</script>
 <script type="module">
-import { deriveKey } from './crypto.js';
-import * as store from './store.js';
+import { deriveKey } from '../js/crypto.js';
+import * as store from '../js/store.js';
 const cfg = () => window.__SITE_CONFIG || {};
 const statusEl = document.getElementById('status');
 const setStatus = (t, tone) => { statusEl.textContent = t; statusEl.className = 'status' + (tone ? ' is-' + tone : ''); };

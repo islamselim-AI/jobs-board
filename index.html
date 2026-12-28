@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>إسلام سليم — الوظايف والعمل الحر</title>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
 <style>
   body{background:linear-gradient(170deg,#F3F9FF 0%,#FFF 42%,#FFF5FB 100%)}
   .home-head{padding:26px 0 8px}
@@ -68,7 +68,7 @@
   </section>
 
   <section class="choices">
-    <a class="choice" href="./lecturer/">
+    <a class="choice" href="html/lecturer/">
       <span class="choice-kicker">النص الأول</span>
       <h2>محاضر</h2>
       <p>وظايف المحاضرة والتدريب في البرمجة وقواعد البيانات وتحليل البيانات، والمنصات والجامعات والشركات اللي بتوظّف فيها.</p>
@@ -81,7 +81,7 @@
       <div style="margin-top:18px"><span class="choice-cta">افتح صفحة المحاضرة ←</span></div>
     </a>
 
-    <a class="choice is-free" href="./freelance/">
+    <a class="choice is-free" href="html/freelance/">
       <span class="choice-kicker">النص التاني</span>
       <h2>عمل حر</h2>
       <p>منصات الشغل الحر عن بعد، مقسومة عربي وعالمي، وجوه كل قسم الطريقتين منفصلين: تبيع خدمة، أو تزايد على طلب حد نشره.</p>
@@ -109,7 +109,7 @@
 </main>
 
 <script type="module">
-import { deriveKey, decryptJson } from './crypto.js';
+import { deriveKey, decryptJson } from './js/crypto.js';
 const LEC_CONTENT = 'cae6b0c6af164dc6f0b33a663005007491ec-content';
 const cfg = { salt: 'bdD5LpaIjThT59LV8kPwig==', iterations: 250000, projectId: 'islam-jobs-board', apiKey: 'AIzaSyBV5fYEeZYX6wC1xHw7M3Hltzk5jkU2Y7w' };
 const statusEl = document.getElementById('unlockStatus');

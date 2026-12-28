@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>إسلام سليم — العمل الحر عن بعد</title>
-<link rel="stylesheet" href="../fonts.css">
-<link rel="stylesheet" href="../styles.css">
-<link rel="stylesheet" href="../jobs.css">
+<link rel="stylesheet" href="../../css/fonts.css">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../css/jobs.css">
 <style>
   .lock-screen{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:24px;
     background:linear-gradient(160deg,#0EA5E9 0%,#38BDF8 45%,#EC4899 100%)}
@@ -193,9 +193,9 @@
     <button type="button" id="lockDevice">اقفل الجهاز</button>
   </div>
 </div>
-<script src="./site-config.js"></script>
+<script src="../../js/freelance/site-config.js"></script>
 <script type="module">
-import { deriveKey, encryptJson, decryptJson } from '../crypto.js';
+import { deriveKey, encryptJson, decryptJson } from '../../js/crypto.js';
 const CACHE = 'fr-board.v1', KEYC = 'fr-key.v1';
 const cfg = () => window.__SITE_CONFIG || {};
 const EMPTY = { marks: {}, order: {}, hidden: {}, ts: {} };
@@ -271,7 +271,7 @@ function showApp() {
   $('lock').hidden = true; $('app').hidden = false;
   if (!window.__APP_LOADED) {
     window.__APP_LOADED = true;
-    import('./app.js').catch((err) => { $('app').innerHTML = '<pre style="padding:24px;color:#b00020;white-space:pre-wrap">' + String(err) + '</pre>'; });
+    import('../../js/freelance/app.js').catch((err) => { $('app').innerHTML = '<pre style="padding:24px;color:#b00020;white-space:pre-wrap">' + String(err) + '</pre>'; });
   }
 }
 async function importKey(rawB64) { return crypto.subtle.importKey('raw', Uint8Array.from(atob(rawB64), (c) => c.charCodeAt(0)), { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']); }
